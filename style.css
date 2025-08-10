@@ -1,0 +1,1218 @@
+/* ------------ KÖK STİLLER VE TEMA ------------- */
+:root {
+  --primary-bg: #f4f7f6;
+  --secondary-bg: #ffffff;
+  --header-bg: #00796B; /* Daha sakin bir yeşil tonu */
+  --text-primary: #1a1a1a;
+  --text-secondary: #555;
+  --accent: #FF8F00; /* Vurgu için canlı bir turuncu */
+  --border-color: #e0e0e0;
+  --shadow: 0 2px 8px rgba(0,0,0,0.07);
+  --border-radius: 8px;
+  --sidebar-width: 320px;
+  --header-height: 64px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --primary-bg: #121212;
+    --secondary-bg: #1E1E1E;
+    --header-bg: #1f2937;
+    --text-primary: #e5e7eb;
+    --text-secondary: #9ca3af;
+    --accent: #f59e0b;
+    --border-color: #374151;
+    --shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* ------------ HEADER ------------- */
+.header-left h1{font-size:1.35rem;font-weight:600;}
+
+header{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:0 16px;
+  height:var(--header-height);
+  background:var(--header-bg);
+  color:#fff;
+  justify-content:space-between;
+  box-shadow:var(--shadow);
+  position:relative;
+  z-index:1001;
+}
+
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  white-space:nowrap;
+}
+
+.logo {
+  height: 48px;
+  width: auto;
+}
+
+/* Hamburger butonu ileride kullanılmak üzere gizlendi */
+.hamburger {
+  display: none;
+}
+
+/* ------------ ANA YAPI ------------- */
+#container {
+  display: flex;
+  height: calc(100% - var(--header-height));
+}
+
+#sidebar {
+  width: var(--sidebar-width);
+  background: var(--secondary-bg);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  overflow: hidden;
+  flex-shrink: 0; /* Kenar çubuğunun daralmasını engelle */
+}
+
+.sidebar-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+.sidebar-header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.sidebar-controls {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.search-container {
+  position: relative;
+}
+
+#searchBox {
+  width: 100%;
+  padding: 10px 10px 10px 35px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#searchBox:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(255, 143, 0, 0.2);
+}
+
+.search-container .fa-search {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+}
+
+.pin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pin-toolbar label {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ================================================= */
+/* AKORDİYON LİSTE - GÜNCELLENMİŞ STİLLER            */
+/* ================================================= */
+
+#listContainer {
+  flex: 1;
+  overflow-y: auto;
+  /* Kenar boşluklarını güncelledik */
+  padding: 8px 12px;
+}
+
+.list-button {
+  display: block;
+  width: calc(100% - 16px);
+  margin: 8px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 8px 0;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: filter 0.2s;
+}
+
+/* Ana Mahalle Başlığı */
+.accordion-header {
+  padding: 12px 16px;
+  margin: 4px 0;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--secondary-bg);
+  font-weight: 600;
+}
+.accordion-header:hover {
+  background-color: var(--primary-bg);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.accordion-header i {
+  transition: transform 0.3s ease;
+}
+
+/* Alt Grup Başlığı */
+.subgroup-header {
+  margin: 8px 0 8px 16px; 
+  padding: 10px 12px;
+  background-color: var(--primary-bg);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  transition: all 0.2s ease-in-out;
+}
+
+.subgroup-header:hover {
+  background-color: var(--accent);
+  color: white;
+  transform: translateX(4px) scale(1.02);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.subgroup-header:hover i {
+  color: white;
+}
+
+.subgroup-header + ul {
+  display: none;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px 32px;
+  border-left: 2px solid var(--border-color);
+}
+
+li {
+  list-style: none;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  font-size: 0.9rem;
+}
+li:last-child { border-bottom: none; }
+li:hover { background-color: var(--accent); color: white; }
+
+#map { flex: 1; height: 100%; }
+
+/* ------------ MOBİL KONTROLLER & RESPONSIVE ------------- */
+#mobileControls {
+  display: none;
+  padding: 8px;
+  gap: 8px;
+  background-color: var(--secondary-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+#mobileControls select {
+  flex: 1;
+  padding: 10px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+}
+
+/* ------------ TOPBAR (orta bölüm) ------------ */
+.topbar-center{
+  position:static !important;
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.topbar-center button{white-space:nowrap;}
+.topbar-center select{
+  flex:0 1 280px;
+  min-width:160px;
+  max-width:100%;
+}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  margin-left:auto;
+  gap:12px;
+}
+
+.user-icon {
+  font-size: 1.8rem;
+  color: #fff;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+  box-shadow: none;
+  filter: none;
+  background-color: transparent !important;
+}
+
+.user-icon:hover {
+  color: var(--accent);
+}
+
+.route-btn,
+.btn-route,
+.btn-route-finish{
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.route-select{
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  background-color: #f9f9f9;
+}
+
+/* -- MOBİL GÖRÜNÜM (768px ve altı) -- */
+@media (max-width: 768px) {
+  /* Header sticky & wrap */
+  header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1002;
+    flex-wrap: wrap;
+    height: auto;
+    padding: 6px 12px;
+  }
+
+  /* Kenar çubuğunu gizle */
+  #sidebar { display: none !important; }
+
+  /* Mobil kontroller */
+  #mobileControls {
+    position: sticky;
+    display: flex;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    background-color: var(--secondary-bg);
+  }
+
+  /* Harita yüksekliği düzelt */
+  #map { height: calc(100vh - var(--header-height) - 53px); }
+  #container { display: block; height: auto; }
+
+  .header-left h1 { font-size: 1.1rem; }
+  .topbar-center {
+    order: 3;
+    width: 100%;
+    justify-content: center; /* Center the route selection */
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .topbar-center #routeSelect {
+    flex: 1 1 100%; /* Ensure it takes full width and centers */
+    font-size: 0.85rem;
+    padding: 6px 10px;
+    max-width: 300px; /* Limit max width for better centering */
+  }
+  .header-right {
+    order: 4; /* Move user icon to the right */
+    margin-left: auto; /* Push to the right */
+    align-items: center;
+    gap: 8px;
+  }
+  .user-icon { font-size: 1.6rem; }
+}
+
+@media (max-width:480px){
+  .header-left h1{display:none;}
+}
+
+/* ---------- MODAL & POP-UP ---------- */
+/* Fault Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  height: 80%;
+  width: 80vh;
+  max-width: 450px;
+  max-height: 85vh;
+  overflow-y: auto;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  background: linear-gradient(90deg, #1e3c72, #2a5298);
+  color: #fff;
+  padding: 16px 20px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.modal-close:hover {
+  color: #ff6b6b;
+  transform: rotate(90deg);
+}
+
+.close-icon {
+  display: inline-block;
+  line-height: 1;
+}
+
+.modal-body {
+  padding: 20px;
+  position: relative;
+}
+
+.fault-detail {
+  margin-bottom: 20px;
+}
+
+.detail-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.label {
+  font-weight: 500;
+  color: #333;
+}
+
+.value {
+  font-weight: 400;
+  color: #555;
+}
+
+.crop-area {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  max-height: 600px;
+  overflow: hidden;
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  background: #f9f9f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crop-area img {
+  width: auto;          /* genişliği içerik kadar */
+  max-height: 100%;     /* yüksekliği crop-area sınırında */
+  object-fit: contain;  /* taşmadan orantılı sığdır */
+  display: block;
+  border-radius: 6px;
+}
+
+.placeholder {
+  color: #888;
+  font-style: italic;
+  text-align: center;
+  padding: 20px;
+}
+
+.map-link {
+  display: inline-block;
+  padding: 8px 12px;
+  background: #e0e7ff;
+  color: #1e40af;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.map-link:hover {
+  background: #1e40af;
+  color: #fff;
+}
+
+.map-link i {
+  margin-right: 6px;
+}
+
+.modal-footer {
+  padding: 5% 20px;
+  border-top: 1px solid #eee;
+  text-align: center; /* Changed to center the button */
+  position: relative;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #4b6cb7, #182848);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: inline-block; /* Ensures button respects centering */
+  width: auto; /* Prevents full-width stretching */
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(75, 108, 183, 0.3);
+}
+
+.btn-primary:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.progress-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  display: flex;
+  justify-content: center;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #e0e0e0;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: #4b6cb7;
+  width: 0;
+  animation: progress 2s infinite;
+}
+
+@keyframes progress {
+  0% { width: 0; }
+  50% { width: 50%; }
+  100% { width: 100%; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .modal-content {
+    width: 95%;
+    max-height: 90vh;
+    z-index: 1000;
+  }
+
+  .modal-title {
+    font-size: 1.1rem;
+  }
+
+  .crop-area {
+    max-height: 400px;
+  }
+
+  .btn-primary {
+    width: 100%; /* Full width on mobile */
+    padding: 12px;
+  }
+}
+
+@media (max-width: 768px){
+  /* cropArea içindeki her img mobilde neredeyse tam genişlikte olsun */
+  #cropArea > img {
+    width: 70% !important;   /* inline stil üzerine yazar */
+  }
+}
+
+/* ---------------- tablo teması ---------------- */
+.data-table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+.data-table th,
+.data-table td{
+  padding: 8px 10px;
+  border: 1px solid #2e2e2e;
+  white-space: nowrap;        /* uzun içerikte yatay scroll      */
+}
+.data-table thead th{
+  position: sticky; top: 0;   /* başlık satırı her zaman görünsün */
+  background: #202020;
+  z-index: 2;
+}
+.data-table tbody tr:nth-child(even){ background:#202020; }
+
+/* ikon düğmeleri (💾 🗑️ 👁️) */
+.data-table button{
+  border:none; background:none; font-size:1rem; cursor:pointer;
+  transition: transform .15s;
+}
+.data-table button:hover{ transform: scale(1.2); }
+
+/* responsive küçük ekran tweaks */
+@media (max-width: 480px){
+  .modal-content{ width: 98vw; }
+  .data-table th, .data-table td{ font-size: .8rem; }
+}
+
+
+#userTable, #routeTable{width:100%;border-collapse:collapse;margin-top:12px;}
+#userTable th, #userTable td, #routeTable th, #routeTable td{border:1px solid #ddd;padding:6px;}
+#userTable th, #routeTable th{background:var(--primary-bg);text-align:left;}
+
+.spinner{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border:6px solid rgba(0,0,0,0.2);border-top-color:#00796B;border-radius:50%;animation:spin 1s linear infinite;z-index:2000;display:none;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.spinner.show{display:block;}
+
+.user-menu{position:relative;margin-left:16px;cursor:pointer;}
+.user-menu i#userIcon{font-size:1.8rem;color:var(--secondary-bg);transition:color 0.2s;}
+.user-menu i#userIcon:hover{color:var(--accent);}
+
+.dropdown-menu{display:none;position:absolute;right:0;top:100%;background:var(--secondary-bg);border:1px solid var(--border-color);border-radius:var(--border-radius);box-shadow:var(--shadow);min-width:180px;z-index:2000;overflow:hidden;}
+.dropdown-menu .dropdown-header{padding:10px 12px;font-weight:600;border-bottom:1px solid var(--border-color);}
+.dropdown-menu a{display:block;padding:8px 12px;color:var(--text-primary);text-decoration:none;transition:background 0.2s;}
+.dropdown-menu a:hover{background:var(--primary-bg);}
+
+.pin-filter-btn {
+  position: relative;
+  padding: 4px; /* isteğe göre ayarla */
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pin-filter-btn .status-icon {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 10px;
+  pointer-events: none;
+  color: green;
+}
+
+.pin-filter-btn:not(.active) .status-icon {
+  color: red;
+}
+
+/* ─────────── Popup içi “Detayları Gör” / “Rotaya Ekle” butonları ─────────── */
+.leaflet-popup-content .detailBtn,
+.leaflet-popup-content .actionBtn,
+.leaflet-popup-content .routeAddBtn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  width: 100%;
+  text-align: center;
+  margin-top: 6px;
+  box-shadow: var(--shadow);
+  transition: filter 0.2s;
+}
+.leaflet-popup-content .detailBtn:hover,
+.leaflet-popup-content .routeAddBtn:hover {
+  filter: brightness(0.9);
+}
+
+/* ─────────── Sidebar altındaki Pin‑sistemi toggle butonu ─────────── */
+.toggle-pin-system {
+  display: block;
+  width: calc(100% - 16px);
+  margin: 8px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 8px 0;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: filter 0.2s;
+}
+.toggle-pin-system:hover {
+  filter: brightness(0.9);
+}
+
+/* style.css — dosyanın sonuna ekleyin  (veya var olan mobil kuralı düzeltin) */
+@media(max-width:600px){
+  header{
+    display:flex;align-items:center;gap:12px;
+    height:auto;flex-wrap:nowrap;
+  }
+  .header-left h1{
+  display:inline-block !important;   /* ⬅ başlığı geri getirir */
+  font-size:1rem;
+  line-height:1.2;
+  margin-left:6px;
+  color:#fff;
+  white-space:nowrap;
+  }
+  .header-right{display:flex;align-items:center;gap:8px;}
+  #userIcon{font-size:1.6rem;}
+}
+
+/* style.css – ekle */
+#routeSelect{
+  width:100%;
+  padding:10px 12px;
+  font-size:0.9rem;
+  border:1px solid var(--border-color);
+  border-radius:var(--border-radius);
+  background:var(--primary-bg);
+  color:var(--text-primary);
+}
+
+/* Mobil ekranlar */
+@media (max-width:600px){
+  #routeSelect{
+    max-width:150px;    /* daralt – taşmayı önler  */
+    font-size:0.85rem;
+  }
+}
+
+.sidebar-btn{
+  display:flex;               /* ikon + metin yan yana */
+  align-items:center;
+  gap:8px;
+  width:calc(100% - 16px);
+  margin:12px 8px 16px;
+  padding:10px 12px;
+  font-weight:600;
+  font-size:.9rem;
+  text-align:left;
+  background:#434343;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  transition:background .2s, transform .1s;
+}
+.sidebar-btn:hover  { background:#ffae45; }
+.sidebar-btn:active { transform:scale(.97); }
+
+.btn-icon{
+  width:48px;               /* eskiden 32px */
+  height:48px;
+  object-fit:contain;
+
+  /* Kontrast paneli */
+  padding:4px;
+  background:rgba(255,255,255,.65);
+  border-radius:6px;
+
+  /* Hafif gölge */
+  box-shadow:0 1px 4px rgba(0,0,0,.35);
+}
+
+/* style.css */
+header .topbar-center {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex:1 1 auto;            /* ortada yer kaplasın */
+  gap:8px;
+}
+
+header .topbar-center select,
+header .topbar-center button {
+  max-width:180px;          /* taşmayı önle */
+}
+
+/* Profile Modal Styles */
+#routeModal .modal-content{
+  width: 90vw; /* Maksimum genişlik ekranın %90'ı */
+  max-height: 80vh;
+  background: var(--secondary-bg);
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  overflow: hidden;
+  height: auto;
+}
+
+#profileModal .modal-content {
+  width: min(90vw, 400px);
+  height: auto;
+  max-height: 80vh;
+  background: var(--secondary-bg);
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+
+#routeModal .modal-header,
+#profileModal .modal-header {
+  background: var(--header-bg);
+  color: #fff;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#routeModal  .modal-header h3,
+#profileModal .modal-header h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+#routeModal .modal-close,
+#profileModal .modal-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+#routeModal .modal-close:hover,
+#profileModal .modal-close:hover {
+  color: var(--accent);
+}
+
+#routeModal .modal-body,
+#profileModal .modal-body {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+#routeModal .form-group{
+  margin-bottom: 20px;
+  padding: 10px;
+  background: var(--primary-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+}
+
+#profileModal .form-group {
+  margin-bottom: 20px;
+}
+
+#routeModal input[type="date"],
+#routeModal input[type="text"],
+#routeModal select
+{
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background: var(--primary-bg);
+  color: var(--text-primary);
+}
+
+#routeModal .form-group label,
+#profileModal .form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+#routeModal .form-value,
+#profileModal .form-value {
+  display: block;
+  padding: 10px;
+  background: var(--primary-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+}
+
+#routeModal .form-input,
+#profileModal .form-input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--primary-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+#routeModal .form-input:focus,
+#profileModal .form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(255, 143, 0, 0.2);
+}
+
+#routeModal .modal-footer,
+#profileModal .modal-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-color);
+  text-align: right;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--accent), #fff 10%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  #profileModal .modal-content {
+    width: 95vw;
+  }
+  
+  #profileModal .modal-header h3 {
+    font-size: 1rem;
+  }
+  
+  #profileModal .form-input {
+    font-size: 0.9rem;
+  }
+  
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+/* User and Route Management Modal Styles */
+/* style.css */
+#userMgmtModal .modal-content,
+#routeMgmtModal .modal-content {
+  width: 90vw; /* Maksimum genişlik ekranın %90'ı */
+  height: auto;
+  max-width: 800px;
+  max-height: 80vh;
+  background: var(--secondary-bg);
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+
+#userMgmtModal .modal-header,
+#routeMgmtModal .modal-header {
+  background: var(--header-bg);
+  color: #fff;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#userMgmtModal .modal-header h3,
+#routeMgmtModal .modal-header h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+#userMgmtModal .modal-close,
+#routeMgmtModal .modal-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+#userMgmtModal .modal-close:hover,
+#routeMgmtModal .modal-close:hover {
+  color: var(--accent);
+}
+
+#userMgmtModal .modal-body,
+#routeMgmtModal .modal-body {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  table-layout: auto; /* Sütunların içeriğe göre genişlemesini sağlar */
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+  white-space: normal; /* nowrap yerine normal, metinlerin sarılmasını sağlar */
+  word-break: break-word; /* Uzun kelimeleri kırar */
+  min-width: 80px; /* Minimum genişlik belirle */
+}
+
+/* style.css */
+
+/* Tabloyu küçük ekranlarda kart formatına çevir */
+@media (max-width: 768px) {
+  .modal{
+    padding: 50px;
+  }
+
+  .actionBtn{
+    padding: 20px 20px;
+  }
+
+  .modal-body{
+    padding-top: 60px;
+  }
+
+  .data-table {
+    display: block; /* Tablo düzenini kaldır */
+  }
+
+  .data-table thead {
+    display: none; /* Başlıkları gizle, çünkü kartlarda kullanılmaz */
+  }
+
+  .data-table tbody,
+  .data-table tr {
+    display: block;
+  }
+
+  .data-table tr {
+    background: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: 12px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .data-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .data-table td:last-child {
+    border-bottom: none;
+  }
+
+  /* Sütun başlığını veri etiketi olarak ekle */
+  .data-table td:before {
+    content: attr(data-label);
+    font-weight: 500;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+
+  .data-table td select,
+  .data-table td input,
+  .data-table td button {
+    flex: 2;
+    text-align: right;
+  }
+}
+
+@media (max-width: 480px) {
+  .data-table th,
+  .data-table td {
+    font-size: 0.8rem;
+    padding: 8px;
+    min-width: 60px; /* Daha küçük ekranlar için daralt */
+  }
+
+  .data-table select,
+  .data-table input[type="date"],
+  .data-table input[type="password"] {
+    font-size: 0.8rem;
+    padding: 6px;
+  }
+}
+
+.data-table th {
+  background: var(--primary-bg);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.data-table td {
+  background: var(--secondary-bg);
+}
+
+.data-table td[contenteditable] {
+  padding: 8px;
+  background: var(--primary-bg);
+  border-radius: 4px;
+}
+
+.data-table select,
+.data-table input[type="date"],
+.data-table input[type="password"] {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--primary-bg);
+  color: var(--text-primary);
+}
+
+.data-table button {
+  color: white;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.data-table button:hover {
+  transform: scale(1.1);
+  color: var(--accent);
+}
+
+#userMgmtModal .modal-footer,
+#routeMgmtModal .modal-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-color);
+  text-align: right;
+}
+
+.btn-secondary {
+  background: #666;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+  background: color-mix(in srgb, #666, #fff 10%);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  #routeModal .modal-content,
+  #userMgmtModal .modal-content,
+  #routeMgmtModal .modal-content {
+    width: 95vw;
+  }
+
+  #userMgmtModal .modal-header h3,
+  #routeMgmtModal .modal-header h3 {
+    font-size: 1rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    font-size: 0.85rem;
+    padding: 8px;
+  }
+
+  .data-table select,
+  .data-table input[type="date"],
+  .data-table input[type="password"] {
+    font-size: 0.85rem;
+  }
+}

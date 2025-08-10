@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İskenderun Belediyesi | Gelişmiş Arıza Takip Sistemi</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Leaflet & MarkerCluster CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css">
+
+  <!-- Cropper.js CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+
+  <!-- Proje CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Tüm script’leri defer ile sayfa yüklenince çalıştır -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js" defer></script>
+  <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js" defer></script>
+  <script src="https://unpkg.com/leaflet-canvas-markers/dist/leaflet.canvas-markers.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
+  <script src="https://unpkg.com/leaflet.glify@3.3.1/dist/glify-browser.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet-webgl-overlay@2.1.0/dist/leaflet-webgl-overlay.min.js" defer></script>
+
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <img src="img/logo.png" alt="İskenderun Belediyesi Logosu" class="logo">
+      <h1>Arıza Takip<br>Sistemi</h1>
+    </div>
+
+    <div class="topbar-center">
+      <button id="routeCreateBtn" class="btn-route" style="display:none;"><i class="fas fa-route"></i> Rota Oluştur</button>
+      <button id="finishRouteBtn" class="btn-route-finish" style="display:none;"><i class="fas fa-check"></i> Seçimi Bitir</button>
+      <select id="routeSelect" style="display:none;"><option value="">Bir rota seçin…</option></select>
+    </div>
+
+    <div class="header-right">
+      <div class="user-menu">
+        <button id="userIcon" class="user-icon" aria-label="Kullanıcı menüsü"><i class="fas fa-user-circle"></i></button>
+        <div id="userDropdown" class="dropdown-menu" style="display:none"></div>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileControls">
+    <select id="neighSelect" aria-label="Mahalle seçiniz">
+      <option value="">Mahalle seçiniz...</option>
+    </select>
+
+    <select id="idSelect" disabled aria-label="ID seçiniz">
+      <option value="">ID seçiniz...</option>
+    </select>
+  </div>
+
+  <div id="container">
+    <aside id="sidebar">
+      <header class="sidebar-header"><h2>Arıza Konumları</h2></header>
+      <div class="sidebar-controls">
+        <div class="search-container">
+          <i class="fas fa-search"></i>
+          <input type="search" id="searchBox" placeholder="Mahalle veya ID ile ara…" aria-label="Arama kutusu">
+        </div>
+        <div class="pin-toolbar">
+          <input type="checkbox" id="pinAll">
+          <label for="pinAll">Tüm Pinleri Göster</label>
+        </div>
+        <!-- Ardından aşağıyı ekle -->
+        <div class="pin-color-filter" style="display:flex; gap:8px; margin-top:8px;">
+          <button type="button" class="pin-filter-btn active" data-color="green" aria-pressed="true">
+            <img src="/img/green-pin.png" alt="Onarılmış">
+            <i class="fas fa-check status-icon"></i>
+          </button>
+          <button type="button" class="pin-filter-btn active" data-color="orange" aria-pressed="true">
+            <img src="/img/orange-pin.png" alt="Rotadaki">
+            <i class="fas fa-check status-icon"></i>
+          </button>
+          <button type="button" class="pin-filter-btn active" data-color="red" aria-pressed="true">
+            <img src="/img/red-pin.png" alt="Diğerleri">
+            <i class="fas fa-check status-icon"></i>
+          </button>
+        </div>
+      </div>
+      <ul id="listContainer" class="list"></ul>
+    </aside>
+    <main id="map" role="application" aria-label="Harita"></main>
+  </div>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Arıza Detayı</h3>
+        <button id="closeModal" class="modal-close" aria-label="Kapat">
+          <span class="close-icon">×</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="fault-detail">
+          <div class="detail-item">
+            <span class="label">Konum:</span>
+            <span id="faultLocation" class="value"></span>
+          </div>
+        </div>
+        <div id="cropArea" class="crop-area">
+          <div id="cropPlaceholder" class="placeholder">Fotoğraf yüklemek için tıklayın</div>
+        </div>
+        <a id="gMapsLink" href="#" target="_blank" class="map-link">
+          <i class="fas fa-map-marker-alt"></i> Google Maps’te Aç
+        </a>
+      </div>
+      <div class="modal-footer">
+        <button id="actionBtn" class="btn-primary">Hasarlı Yeri Seç</button>
+        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+        <canvas id="collageCanvas" style="display: none;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rota Oluştur Modal -->
+  <div id="routeModal" class="modal" tabindex="-1">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Yeni Rota Oluştur</h3>
+        <button id="closeRouteModal" class="modal-close" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="routeForm">
+          <div class="form-group">
+            <label for="routeUser">Kullanıcı:</label>
+            <select id="routeUser" required></select>
+          </div>
+          <div class="form-group">
+            <label for="routeName">Rota Adı:</label>
+            <input type="text" id="routeName" required/>
+          </div>
+          <div class="form-group">
+            <label for="routeStart">Başlangıç:</label>
+            <input type="date" id="routeStart" required/>
+          </div>
+          <div class="form-group">
+            <label for="routeEnd">Bitiş:</label>
+            <input type="date" id="routeEnd" required/>
+          </div>
+          <button type="submit" class="btn-primary">Kaydet ve Başla</button>
+        </form>
+        <p id="routeInfo"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="spinner" aria-hidden="true" class="spinner"></div>
+
+  <div id="profileModal" class="modal" aria-hidden="true" style="display: none;" role="dialog" aria-labelledby="profileModalTitle" tabindex="-1">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Profil Ayarları</h3>
+        <button id="closeProfileModal" class="modal-close" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="profileUsernameDisplay">Kullanıcı Adı:</label>
+          <span id="profileUsernameDisplay" class="form-value"></span>
+        </div>
+        <div class="form-group">
+          <label for="profilePassword">Yeni Şifre:</label>
+          <input type="password" id="profilePassword" class="form-input" placeholder="Yeni şifreyi girin">
+        </div>
+        <div class="form-group">
+          <label for="profilePasswordConfirm">Şifre Tekrar:</label>
+          <input type="password" id="profilePasswordConfirm" class="form-input" placeholder="Şifreyi tekrar girin">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="saveProfileBtn" class="btn-primary">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kullanıcı Yönetimi -->
+  <div id="userMgmtModal" class="modal" aria-hidden="true" style="display: none;" tabindex="-1">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Kullanıcı Yönetimi</h3>
+        <button id="closeUserMgmt" class="modal-close" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body">
+        <table id="userTable" class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Adı</th>
+              <th>Kullanıcı Adı</th>
+              <th>Yetki</th>
+              <th>Yeni Şifre</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+      </div>
+    </div>
+  </div>
+
+  <!-- Rota Yönetimi – yalnızca başlık/ID’ler farklı -->
+  <div id="routeMgmtModal" class="modal" aria-hidden="true" style="display: none;" tabindex="-1">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Rota Yönetimi</h3>
+        <button id="closeRouteMgmt" class="modal-close" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body">
+        <table id="routeTable" class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>İsim</th>
+              <th>Başlangıç</th>
+              <th>Bitiş</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+      </div>
+    </div>
+  </div>
+</body>
+</html>

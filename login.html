@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İskenderun Belediyesi | Giriş</title>
+
+  <!-- Font Awesome (ikonlar) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Ortak Tema CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Yalnızca bu sayfaya özel ufak ayarlar */
+    main{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:calc(100vh - var(--header-height));
+      background:var(--primary-bg);
+    }
+    .login-card{
+      width:100%;
+      max-width:360px;
+      background:var(--secondary-bg);
+      padding:32px 28px;
+      border-radius:var(--border-radius);
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .login-card h2{font-size:1.35rem;margin:0;text-align:center;color:var(--text-primary);}
+    .login-card label{font-weight:600;font-size:0.9rem;color:var(--text-secondary);}   
+    .login-card input{
+      width:100%;
+      padding:10px;
+      border:1px solid var(--border-color);
+      border-radius:var(--border-radius);
+      background:var(--primary-bg);
+      color:var(--text-primary);
+      font-size:0.95rem;
+    }
+    .login-card input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,143,0,.25);}  
+    .login-card button{
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      padding:10px 12px;
+      font-size:1rem;
+      border-radius:var(--border-radius);
+      cursor:pointer;
+      transition:filter .2s;
+    }
+    .login-card button:hover{filter:brightness(.9);}   
+    .login-card .error{color:#e53935;font-size:0.9rem;text-align:center;}
+  </style>
+</head>
+<body>
+  <!-- Ortak HEADER -->
+  <header>
+    <div class="header-left">
+      <img src="img/logo.png" alt="İskenderun Belediyesi Logosu" class="logo">
+      <h1>Arıza Takip Sistemi</h1>
+    </div>
+    <!-- Sağ tarafta kullanıcı menüsü bu sayfada yok, boş div ile hizalama korunur -->
+    <div class="header-right"></div>
+  </header>
+
+  <main>
+    <div class="login-card" role="form" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">Giriş Yap</h2>
+
+      <div class="field">
+        <label for="username">Kullanıcı Adı</label>
+        <input type="text" id="username" placeholder="Kullanıcı Adı" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Şifre</label>
+        <input type="password" id="password" placeholder="Şifre" autocomplete="current-password" required>
+      </div>
+
+      <button id="loginBtn"><i class="fas fa-sign-in-alt"></i> Giriş</button>
+      <p id="error" class="error" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <script>
+    async function login(){
+      const username=document.getElementById('username').value.trim();
+      const password=document.getElementById('password').value;
+      if(!username||!password){showErr('Lütfen tüm alanları doldurun');return;}
+      try{
+        const res=await fetch('/api/login',{
+          method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({username,password})
+        });
+        const data=await res.json();
+        if(data.ok){window.location.href='index.html';}
+        else{showErr(data.error||'Giriş başarısız');}
+      }catch(e){showErr('Sunucu hatası');}
+    }
+    function showErr(msg){document.getElementById('error').innerText=msg;}
+    document.getElementById('loginBtn').addEventListener('click',login);
+    document.addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+  </script>
+</body>
+</html>
